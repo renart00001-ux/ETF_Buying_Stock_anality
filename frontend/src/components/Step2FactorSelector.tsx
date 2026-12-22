@@ -90,6 +90,7 @@ export function Step2FactorSelector({
       >
         <input
           type="checkbox"
+          name={`factor_${f.code}`}
           checked={checked}
           disabled={disabled}
           onChange={() => toggleFactor(f.code)}
@@ -210,6 +211,8 @@ export function Step2FactorSelector({
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
         <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300">
           <input
+            id="include-non-core"
+            name="include_non_core"
             type="checkbox"
             checked={includeNonCore}
             onChange={(e) => onChangeIncludeNonCore(e.target.checked)}

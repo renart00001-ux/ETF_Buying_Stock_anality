@@ -283,14 +283,18 @@ export function Step4RaceChart({ result, activeSectorCode }: Props) {
       },
       legend: {
         top: 4,
+        left: 8,
+        right: 8,
         type: 'scroll',
         textStyle: { color: '#cbd5e1', fontSize: 11 },
         pageTextStyle: { color: '#94a3b8' },
+        pageIconColor: '#818cf8',
+        pageIconInactiveColor: '#475569',
       },
       grid: {
-        top: 48,
-        left: 54,
-        right: showSectorWeight ? 58 : 24,
+        top: 68,
+        left: 58,
+        right: showSectorWeight ? 62 : 24,
         bottom: 36,
       },
       xAxis: {
@@ -304,7 +308,8 @@ export function Step4RaceChart({ result, activeSectorCode }: Props) {
         {
           type: 'value',
           name: alignMode === 'START' ? '對齊起點 (100%)' : '對齊終點 (100%)',
-          nameTextStyle: { color: '#94a3b8', fontSize: 11 },
+          nameGap: 14,
+          nameTextStyle: { color: '#94a3b8', fontSize: 11, align: 'left' },
           min: yMin,
           max: yMax,
           axisLabel: {
@@ -317,7 +322,8 @@ export function Step4RaceChart({ result, activeSectorCode }: Props) {
         {
           type: 'value',
           name: showSectorWeight ? '板塊權重(%)' : '',
-          nameTextStyle: { color: '#818cf8', fontSize: 11 },
+          nameGap: 14,
+          nameTextStyle: { color: '#818cf8', fontSize: 11, align: 'right' },
           min: 0,
           max: maxSecW,
           show: showSectorWeight,
@@ -416,8 +422,12 @@ export function Step4RaceChart({ result, activeSectorCode }: Props) {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-xs">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
-            <span className="text-slate-400">起始月：</span>
+            <label htmlFor="race-start-month" className="text-slate-400">
+              起始月：
+            </label>
             <select
+              id="race-start-month"
+              name="race_start_month"
               value={startIdx}
               onChange={(e) => {
                 setIsPlaying(false);
@@ -438,8 +448,12 @@ export function Step4RaceChart({ result, activeSectorCode }: Props) {
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="text-slate-400">往後觀察長度：</span>
+            <label htmlFor="race-obs-length" className="text-slate-400">
+              往後觀察長度：
+            </label>
             <input
+              id="race-obs-length"
+              name="race_obs_length"
               type="number"
               min={3}
               max={Math.max(3, totalMonths - startIdx)}
@@ -471,6 +485,8 @@ export function Step4RaceChart({ result, activeSectorCode }: Props) {
 
         <label className="flex cursor-pointer items-center gap-1.5 text-indigo-300">
           <input
+            id="race-show-sector-weight"
+            name="race_show_sector_weight"
             type="checkbox"
             checked={showSectorWeight}
             onChange={(e) => setShowSectorWeight(e.target.checked)}
@@ -484,7 +500,7 @@ export function Step4RaceChart({ result, activeSectorCode }: Props) {
       {/* ECharts Canvas */}
       <div
         ref={chartContainerRef}
-        className="h-[430px] w-full rounded-xl border border-slate-800/80 bg-slate-950/50 p-2"
+        className="h-[450px] w-full rounded-xl border border-slate-800/80 bg-slate-950/50 p-2"
       />
 
       {/* Bottom Playback Timeline Scrubber */}
@@ -522,6 +538,9 @@ export function Step4RaceChart({ result, activeSectorCode }: Props) {
 
         <div className="flex flex-1 items-center gap-3">
           <input
+            id="race-timeline-scrubber"
+            name="race_timeline_scrubber"
+            aria-label="逐月賽跑時間軸進度"
             type="range"
             min={1}
             max={actualWindowLen}
@@ -539,6 +558,9 @@ export function Step4RaceChart({ result, activeSectorCode }: Props) {
         </div>
 
         <select
+          id="race-playback-speed"
+          name="race_playback_speed"
+          aria-label="動畫播放速度"
           value={speedMs}
           onChange={(e) => setSpeedMs(Number(e.target.value))}
           className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-300"
