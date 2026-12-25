@@ -5,13 +5,15 @@ from .config import DATABASE_URL
 
 is_sqlite = DATABASE_URL.startswith("sqlite")
 
-connect_args = {"check_same_thread": False} if is_sqlite else {}
+connect_args = {"check_same_thread": False} if is_sqlite else {"connect_timeout": 10}
 engine_kwargs = {}
 if not is_sqlite:
+    # Serverless-safe single-connection pool per warm instance (Supabase Supavisor best practice)
     engine_kwargs.update({
         "pool_pre_ping": True,
-        "pool_size": 5,
-        "max_overflow": 5,
+        "pool_recycle": 300,
+        "pool_size": 1,
+        "max_overflow": 1,
     })
 
 engine = create_engine(DATABASE_URL, connect_args=connect_args, **engine_kwargs)

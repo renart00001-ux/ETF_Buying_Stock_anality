@@ -14,13 +14,15 @@ def get_database_url() -> str:
         return f"sqlite:///{DEFAULT_SQLITE_PATH.as_posix()}"
     if raw_url.startswith("postgres://"):
         return raw_url.replace("postgres://", "postgresql+psycopg2://", 1)
+    if raw_url.startswith("postgresql://"):
+        return raw_url.replace("postgresql://", "postgresql+psycopg2://", 1)
     return raw_url
 
 
 def get_allowed_origins() -> list[str]:
     raw = os.getenv(
         "ALLOWED_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,https://etf-buying-stock-anality.vercel.app",
     )
     origins = [o.strip() for o in raw.split(",") if o.strip()]
     return origins or ["http://localhost:5173"]

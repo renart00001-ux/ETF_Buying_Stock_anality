@@ -5,7 +5,7 @@ from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from .config import ALLOWED_ORIGINS
-from .database import Base, engine, get_db
+from .database import Base, engine, get_db, is_sqlite
 from .models import AssetMaster, MacroAndSectors, PresetFactors, SectorWeightsMonthly
 from .regression import run_sector_attribution_regression
 from .schemas import (
@@ -19,7 +19,8 @@ from .schemas import (
 )
 from .sectors import SECTOR_CATALOG, get_all_factor_catalog, get_sector_name_zh
 
-Base.metadata.create_all(bind=engine)
+if is_sqlite:
+    Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="台股基金／ETF 歷史板塊歸因與動態賽跑分析 API",
